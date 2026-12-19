@@ -1,0 +1,75 @@
+@import 'tailwindcss';
+
+@layer base {
+  :root {
+    --surface-canvas: #f4f7fa;
+    --surface-paper: #ffffff;
+    --surface-subtle: #edf2f7;
+    --ink-primary: #0f172a;
+    --ink-secondary: #334155;
+    --ink-muted: #475569;
+    --border-hairline: #dce4ee;
+    --accent-cerulean: #0369a1;
+    --accent-cerulean-hover: #075985;
+    --accent-emerald: #047857;
+    --accent-emerald-soft: #ecfdf5;
+    --accent-amber: #b45309;
+    --accent-amber-soft: #fffbeb;
+    --accent-danger: #b91c1c;
+    --accent-danger-soft: #fef2f2;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family:
+      'Plus Jakarta Sans',
+      'Inter',
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      Roboto,
+      sans-serif;
+  }
+
+  body {
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    margin: 0;
+  }
+
+  /* High-visibility accessible focus rings (WCAG 2.2 AA) */
+  :focus-visible {
+    outline: 2px solid var(--accent-cerulean);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Native <dialog> backdrop styling without inline style attributes */
+dialog::backdrop {
+  background-color: rgb(15 23 42 / 0.55);
+}
+
+/* Print layout for clean digital nota (@media print) */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-nota {
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    margin: 0 !important;
+    padding: 16px !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+}
